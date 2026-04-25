@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Morya Re</title>
+    <style>
+        body {
+        font-family: Verdana, sans-serif;font-size: 20px; 
+        }
+    </style>
+    <script>
+        function IncrementDecrement(val) {
+            const chords = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+
+            let currentCounter = parseInt(document.getElementById('counter').textContent);
+            document.getElementById('counter').textContent = currentCounter + val;
+
+            const elements = document.querySelectorAll('[id="chord"]');
+
+            elements.forEach(element => {
+                let currentString = element.textContent;
+                let newString = "";
+                skipNextSpace = false
+                for(i=0; i< currentString.length; i++){
+                    char = currentString[i];
+                    if (char == " " || char == "#" || char == "m"){
+                        if (!skipNextSpace) {
+                            newString += " "
+                        } 
+                        skipNextSpace = false;                       
+                    }
+                    else {
+                        isCurrentChordSharp = false;
+                        isCurrentChordMinor = false;
+                        if (currentString.length - i > 1) {
+                            if (currentString[i + 1] == "#"){
+                                char += currentString[i + 1]
+                                isCurrentChordSharp = true;
+                                if (currentString.length - i > 2){
+                                    if(currentString[i + 2] == "m"){
+                                        char += currentString[i + 2]
+                                        isCurrentChordMinor = true;
+                                    }
+                                }
+                            }
+                            else if(currentString[i + 1] == "m"){
+                                char += currentString[i + 1]
+                                isCurrentChordMinor = true;
+                            }
+                        }
+                        let currentChord = char;
+                        let currentChordWithoutMinor = currentChord;
+                        if (isCurrentChordMinor){
+                            currentChordWithoutMinor = currentChordWithoutMinor.slice(0, -1);
+                        }
+                        let currentIndex = chords.indexOf(currentChordWithoutMinor);
+                        let newIndex = currentIndex + val;
+                        if (newIndex == -1){
+                            newIndex = 11
+                        }
+                        if (newIndex == 12){
+                            newIndex = 0
+                        }
+                        newChord = chords[newIndex];
+                        if (isCurrentChordMinor){
+                            newChord = newChord + "m";
+                        }
+                        newString += newChord;
+                        if (currentChord.length < newChord.length){
+                            skipNextSpace = true;
+                        }
+                    }
+                }                
+                element.textContent = newString;
+                element.style.color = "red";
+            });
+        }
+        document.addEventListener('DOMContentLoaded', (event) => {
+            IncrementDecrement(0);
+        });
+    </script>
+</head>
+<body>
+<h1>Morya Re</h1>
+<div>
+    <span>Transpose : </span>
+    <button id="decrement" onclick="IncrementDecrement(-1)">-</button>
+    <span id="counter">0</span>
+    <button id="increment" onclick="IncrementDecrement(1)">+</button>
+</div>
+<pre>
+
+<span id="chord">C                                 G</span>
+Vakratunda Mahakaya Suryakoti Samaprabha
+<span id="chord">                                     C</span>
+Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada
+<span id="chord">C</span>
+Om Gam Ganapataye Namaha X 3
+-----------------------------------------------
+
+<span id="chord">C               G</span>
+Ganapati Om Sri Ganapati Om
+<span id="chord">C              G</span>
+Morya Re Bappa Morya Re
+
+<span id="chord">C               G</span>
+Ganesh Sharanam Sharanam Ganapati Om
+<span id="chord">C              G</span>
+Morya Re Bappa Morya Re
+-----------------------------------------------
+<span id="chord">C</span>
+Morya Re Bappa Morya Re
+<span id="chord">C</span>
+Ganpati Bappa Morya Mangal Murti Morya
+<span id="chord">F                   G            C</span>
+Ganpati Bappa Morya Mangal Murti Morya
+</pre>
+</body>
+
+
+
+
+
+
